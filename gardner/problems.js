@@ -42,7 +42,7 @@ const PROBLEMS = [
         id: "mutilated-chessboard",
         title: "The Mutilated Chessboard",
         image: "images/example-chessboard.svg",
-        diagrams: ["images/example-domino.svg"],
+        diagrams: [],
         video: "",
         books: ["My Best Mathematical and Logic Puzzles"],
         topics: ["Tiling", "Proof"],
