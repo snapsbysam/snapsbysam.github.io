@@ -68,5 +68,14 @@ const PROBLEMS = [
         topics: ["Logic"],
         description: "Three boxes hold two black marbles, two white marbles, and one of each. Every label is wrong. How few marbles must you draw to work out what is in each box?"
     },
-
+    {
+        id: "perimeter-from-tangents",
+        title: "Perimeter from two Tangents",
+        image: "",
+        diagrams: [],
+        video: "https://youtu.be/pu2b0U5srHE?is=2eoQC_uZ8MapthpP",
+        books: ["Mathematical Magic Show"],
+        topics: ["Circle Theorems", "Perimeter"],
+        description: "What is the perimeter of triangle ABC?"
+    },
 ];
