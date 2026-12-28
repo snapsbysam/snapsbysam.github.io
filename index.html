@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Tomlin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f5;
+            color: #333;
+        }
+
+        header {
+            /* Black and white diagonal stripe pattern */
+            background: repeating-linear-gradient(
+                45deg,
+                black,
+                black 10px,
+                white 10px,
+                white 20px
+            );
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 1px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            display: inline-block;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: white; /* Change to white for consistency with header */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Add subtle shadow for clarity */
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            background-color: black; /* Black background for contrast */
+            display: inline-block;
+            padding: 8px 16px; /* Padding to create a bold subheading */
+            border-radius: 4px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: #667eea;
+            padding: 10px 20px;
+            background-color: #f0f0f5;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        ul li a:hover {
+            background-color: #667eea;
+            color: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Animation for fade-in effect */
+        header, section, footer {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            section {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+        /* Websites Section Styles */
+        .website-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .website-item {
+            background-color: #f9f9fb;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .website-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .website-item a {
+            text-decoration: none;
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .website-item a:hover {
+            color: #333;
+        }
+
+        .website-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* Gallery Styles */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox:target {
+            display: flex;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+        }
+
+        /* Gardner's Archive button */
+        .archive-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: black;
+            color: white;
+            border: 2px solid black;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .archive-button:hover,
+        .archive-button:focus-visible {
+            background-color: white;
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Snaps by Sam</h1>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            Hello hello - you have stumbled upon my website! This is where you'll find all of the creative goings on for me, more commonly known as Sam Tomlin. This page will be mainly focused on photography, but it may contain other exploits if and when they happen.
+        </p>
+        <p>
+            I have travelled around Europe and these pictures document some of my travels: Italy, London, Spain & Cyprus, but hopefully many more soon! Watch this space!
+        </p>
+        <p>
+            Aside from creative things, I have graduated from King's College London with a 2:1 in Mathematics and have recently become a secondary teacher. You will find a range of interesting mathematical projects & websites, beneath the photos!
+        </p>
+        <a class="archive-button" href="gardner/index.html">Gardner's Archive</a>
+    </section>
+
+    <!-- Gallery Section -->
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2>Photo Gallery</h2>
+        <div class="gallery">
+            <!-- Image Thumbnails -->
+            <a href="#img1"><img src="photos/Rain_On_King's.jpg" alt="Image 1" loading="lazy"></a>
+            <a href="#img2"><img src="photos/A_Man_Of_Art.jpg" alt="Image 2" loading="lazy"></a>
+            <a href="#img3"><img src="photos/ElaborateMan2.jpg" alt="Image 3" loading="lazy"></a>
+            <a href="#img4"><img src="photos/NaturalHistory.jpg" alt="Image 4" loading="lazy"></a>
+            <a href="#img5"><img src="photos/St_Pauls.jpg" alt="Image 5" loading="lazy"></a>
+            <a href="#img6"><img src="photos/Water_Man_Cyprus.jpg" alt="Image 6" loading="lazy"></a>
+            <a href="#img7"><img src="Car_Bologna.jpg" alt="Image 7" loading="lazy"></a>
+            <a href="#img8"><img src="Shop_Window.jpg" alt="Image 8" loading="lazy"></a>
+            <a href="#img9"><img src="Hotel_Bologna.jpg" alt="Image 9" loading="lazy"></a>
+            <a href="#img10"><img src="Hyde_Park.jpg" alt="Image 10" loading="lazy"></a>
+            <a href="#img11"><img src="photos/Woman_Barbican.jpg" alt="Image 11" loading="lazy"></a>
+            <a href="#img12"><img src="photos/Square_Bologna.jpg" alt="Image 12" loading="lazy"></a>
+            <a href="#img13"><img src="photos/Venice_From_Afar.jpg" alt="Image 13" loading="lazy"></a>
+            <a href="#img14"><img src="photos/Square_Barcelona.jpg" alt="Image 14" loading="lazy"></a>
+            <a href="#img15"><img src="photos/Clock_Tower.jpg" alt="Image 15" loading="lazy"></a>
+            <a href="#img16"><img src="photos/Sticks_And_Stones.jpg" alt="Image 16" loading="lazy"></a>
+            <a href="#img17"><img src="photos/Mantis.jpg" alt="Image 17" loading="lazy"></a>
+            <a href="#img18"><img src="photos/Bike_Cyprus.jpg" alt="Image 18" loading="lazy"></a>
+            <a href="#img19"><img src="photos/Wedding_Cyprus.jpg" alt="Image 19" loading="lazy"></a>
+            <a href="#img20"><img src="photos/Harpy_Houseboat.jpg" alt="Image 20" loading="lazy"></a>
+        </div>
+        
+        <!-- Lightbox -->
+        <div id="img1" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Rain_On_King's.jpg" alt="Image 1" loading="lazy">
+        </div>
+        <div id="img2" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/A_Man_Of_Art.jpg" alt="Image 2" loading="lazy">
+        </div>
+        <div id="img3" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/ElaborateMan2.jpg" alt="Image 3" loading="lazy">
+        </div>
+        <div id="img4" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/NaturalHistory.jpg" alt="Image 4" loading="lazy">
+        </div>
+        <div id="img5" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/St_Pauls.jpg" alt="Image 5" loading="lazy">
+        </div>
+        <div id="img6" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Water_Man_Cyprus.jpg" alt="Image 6" loading="lazy">
+        </div>
+        <div id="img7" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="Car_Bologna.jpg" alt="Image 7" loading="lazy">
+        </div>
+        <div id="img8" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="Shop_Window.jpg" alt="Image 8" loading="lazy">
+        </div>
+        <div id="img9" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="Hotel_Bologna.jpg" alt="Image 9" loading="lazy">
+        </div>
+        <div id="img10" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="Hyde_Park.jpg" alt="Image 10" loading="lazy">
+        </div>
+        <div id="img11" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Woman_Barbican.jpg" alt="Image 11" loading="lazy">
+        </div>
+        <div id="img12" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Square_Bologna.jpg" alt="Image 12" loading="lazy">
+        </div>
+        <div id="img13" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Venice_From_Afar.jpg" alt="Image 13" loading="lazy">
+        </div>
+        <div id="img14" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Square_Barcelona.jpg" alt="Image 14" loading="lazy">
+        </div>
+        <div id="img15" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Clock_Tower.jpg" alt="Image 15" loading="lazy">
+        </div>
+        <div id="img16" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Sticks_And_Stones.jpg" alt="Image 16" loading="lazy">
+        </div>
+        <div id="img17" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Mantis.jpg" alt="Image 17" loading="lazy">
+        </div>
+        <div id="img18" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Bike_Cyprus.jpg" alt="Image 18" loading="lazy">
+        </div>
+        <div id="img19" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Wedding_Cyprus.jpg" alt="Image 19" loading="lazy">
+        </div>
+        <div id="img20" class="lightbox">
+            <a href="#" class="lightbox-close">&times;</a>
+            <img src="photos/Harpy_Houseboat.jpg" alt="Image 20" loading="lazy">
+        </div>
+        
+    </section>
+
+    <section id="websites">
+        <h2>My Websites</h2>
+        <div class="website-list">
+            
+            <!-- Website 1 -->
+            <div class="website-item">
+                <a href="https://mathswordplay.github.io/" target="_blank">Mathematical Wordplay</a>
+                <p>An interactive literacy and math game designed to test your vocabulary and problem-solving skills. As a teacher, use this to revise topics in a quick fun way. As a student, make sure you know all of your definitions! More words coming soon!</p>
+            </div>
+            
+            <!-- Website 2 -->
+            <div class="website-item">
+                <a href="https://guessitmaths.github.io/index.html" target="_blank">Guess It Maths</a>
+                <p>A collaborative mathematical guessing game co-created with E. Pettigrew. The game of Guess Who but with a mathematical theme, very much a work in progress but worth a think when planning lessons.</p>
+            </div>
+
+            <!-- Website 3 -->
+            <div class="website-item">
+                <a href="https://bogglingmaths.github.io/" target="_blank">Math Boggle</a>
+                <p>A 4x4 grid mathematical calculation game inspired by the classic word game.</p>
+            </div>
+
+            <!-- Website 4 -->
+            <div class="website-item">
+                <a href="https://primepadlocks.github.io/" target="_blank">Prime Path Combination Lock</a>
+                <p>An interactive combination lock simulator where you navigate prime number paths, inspired by James Stanley.</p>
+            </div>
+
+            <!-- Blank Template for future sites -->
+            <div class="website-item">
+                <a href="https://mathsorter.github.io/" target="_blank">Maths Revision Sorter</a>
+                <p>To help students during revision, I vibe-coded a webstie that allows students to sort maths questions into the correct topics. This helps them build muscle memory for which methods are needed at different points during an exam.</p>
+            </div> 
+            
+
+        </div>
+    </section>
+
+     <section id="projects">
+        <h2>My Projects</h2>
+        <ul>
+            <li><a href="pdfs/Can you prove that.pdf" download>Can you prove that?</a></li>
+            <li><a href="pdfs/A_Cracking_Intersection.pdf" download>A Cracking Intersection</a></li>
+            <li><a href="pdfs/A Collection of Poems from a Curious Explorer.pdf" download>A Collection of Poems from a Curious Explorer</a></li>
+            <li><a href="pdfs/My_CV__for_Schools_ (1).pdf" download>Curriculum Vitae</a></li>
+        </ul>
+    </section>
+    
+    <section id="instagram">
+        <h2>Follow Me on Instagram</h2>
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/C3JOfegtaqi/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+            <div style="padding:16px;">
+                <a href="https://www.instagram.com/p/C3JOfegtaqi/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank">
+                    <div style=" display: flex; flex-direction: row; align-items: center;">
+                        <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div>
+                        <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;">
+                            <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div>
+                            <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div>
+                        </div>
+                    </div>
+                    <div style="padding: 19% 0;"></div>
+                    <div style="display:block; height:50px; margin:0 auto 12px; width:50px;">
+                        <svg width="50px" height="50px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-444.000000, -156.000000)"><g transform="translate(444.000000, 156.000000)"></g></g></g></svg>
+                    </div>
+                    <div style="padding-top: 8px;">
+                        <div style=" background-color: #F4F4F4; border-radius: 4px; height: 14px; margin-bottom: 6px; width: 90px;"></div>
+                        <div style=" background-color: #F4F4F4; border-radius: 4px; height: 14px; width: 60px;"></div>
+                    </div>
+                </a>
+            </div>
+        </blockquote> 
+        <script async src="//www.instagram.com/embed.js"></script>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sam Tomlin. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
