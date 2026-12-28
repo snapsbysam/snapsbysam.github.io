@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martin Gardner's Archive | Sam Tomlin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav><a href="../index.html">Back to Snaps by Sam</a></nav>
+
+    <main>
+        <h1>Martin Gardner's Archive</h1>
+
+        <!-- EDIT THIS TEXT to explain the page -->
+        <div class="intro">
+            <p>
+                Martin Gardner spent decades sharing mathematical puzzles through his books and his column in Scientific American. This is a growing collection of videos exploring some of those problems.
+            </p>
+        </div>
+
+        <form id="search-form" role="search">
+            <label for="search">Search by name or tag</label>
+            <input type="search" id="search" autocomplete="off" placeholder="Try chessboard or logic">
+        </form>
+        <p id="count" role="status"></p>
+
+        <div id="problems"></div>
+    </main>
+
+    <script src="problems.js"></script>
+    <script src="archive.js"></script>
+</body>
+</html>
