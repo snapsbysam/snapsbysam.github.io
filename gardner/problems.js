@@ -71,11 +71,11 @@ const PROBLEMS = [
     {
         id: "perimeter-from-tangents",
         title: "Perimeter from two Tangents",
-        image: "",
+        image: "images/two-tangents-perimeter.svg",
         diagrams: [],
         video: "https://youtu.be/pu2b0U5srHE?is=2eoQC_uZ8MapthpP",
         books: ["Mathematical Magic Show"],
-        topics: ["Circle Theorems", "Perimeter"],
+        topics: ["Circles", "Geometry"],
         description: "What is the perimeter of triangle ABC?"
     },
 ];
