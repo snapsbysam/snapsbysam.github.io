@@ -63,7 +63,7 @@ const PROBLEMS = [
         title: "Scrambled Box Tops",
         image: "images/example-boxes.svg",
         diagrams: [],
-        video: "",
+        video: "https://youtu.be/bQ0gWiuidlY",
         books: ["My Best Mathematical and Logic Puzzles"],
         topics: ["Logic"],
         description: "Three boxes hold two black marbles, two white marbles, and one of each. Every label is wrong. How few marbles must you draw to work out what is in each box?"
