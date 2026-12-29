@@ -54,9 +54,9 @@ const PROBLEMS = [
         image: "images/example-cube.svg",
         diagrams: [],
         video: "",
-        books: ["My Best Mathematical and Logic Puzzles"],
+        books: ["First Book of Puzzles and Games"],
         topics: ["Geometry", "Proof"],
-        description: "Six cuts will slice a cube into 27 smaller cubes. If you can rearrange the pieces between cuts, can you do it in fewer?"
+        description: "A carpenter, working with a buzz saw, wishes to cut a wooden cube, three inches on each side, into 27 one-inch cubes. He can do this easily by making six cuts through the cube, keeping the pieces together in their cube shape. Can he reduce the number of necessary cuts by rearranging the pieces after each cut?"
     },
     {
         id: "scrambled-box-tops",
