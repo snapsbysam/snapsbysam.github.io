@@ -43,7 +43,7 @@ const PROBLEMS = [
         title: "The Mutilated Chessboard",
         image: "images/example-chessboard.svg",
         diagrams: [],
-        video: "",
+        video: "https://youtu.be/VK2D2UoTPow",
         books: ["My Best Mathematical and Logic Puzzles"],
         topics: ["Tiling", "Proof"],
         description: "Two opposite corners are cut from a chessboard. Can 31 dominoes cover the 62 squares that are left?"
