@@ -53,7 +53,7 @@ const PROBLEMS = [
         title: "Cutting the Cube",
         image: "images/example-cube.svg",
         diagrams: [],
-        video: "",
+        video: "https://youtu.be/_1rSm92Cars",
         books: ["First Book of Puzzles and Games"],
         topics: ["Geometry", "Proof"],
         description: "A carpenter, working with a buzz saw, wishes to cut a wooden cube, three inches on each side, into 27 one-inch cubes. He can do this easily by making six cuts through the cube, keeping the pieces together in their cube shape. Can he reduce the number of necessary cuts by rearranging the pieces after each cut?"
